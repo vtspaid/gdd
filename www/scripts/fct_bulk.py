@@ -34,7 +34,7 @@ def get_gdd_from_csv(
     use_max=True,
 ):
     data = pd.read_csv(filepath)
-    data.columns = [col.lower() for col in data.columns]
+    data.columns = [col.lower().strip() for col in data.columns]
 
     # Check that the required columns are present
     validate_table_columns(data)
