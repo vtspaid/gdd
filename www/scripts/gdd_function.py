@@ -28,9 +28,7 @@ def gdd_method2(
     if not celsius:
         df.loc[:, [min_name, max_name]] = df.loc[:, [min_name, max_name]] * 9 / 5
         df.loc[:, [min_name, max_name]] = df.loc[:, [min_name, max_name]] + 32
-    df.loc[:, [min_name, max_name]] = df.loc[:, [min_name, max_name]].clip(
-        lower=min, upper=max
-    )
+    df.loc[:, [min_name, max_name]] = df.loc[:, [min_name, max_name]].clip(lower=min)
     if use_max:
         df.loc[:, [min_name, max_name]] = df.loc[:, [min_name, max_name]].clip(
             upper=max
